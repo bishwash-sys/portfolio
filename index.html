@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bishwash Rana | Portfolio</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-soft: #111827;
+      --card: #1a2332;
+      --card-hover: #1f2a3d;
+      --text: #e5e7eb;
+      --text-muted: #9ca3af;
+      --primary: #14b8a6;
+      --primary-dark: #0d9488;
+      --accent: #38bdf8;
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+      --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ---------- Header / Nav ---------- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(11, 18, 32, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo img {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .logo span {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.75rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.25s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.4rem;
+      color: var(--text);
+    }
+
+    .menu-toggle svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7rem 1.5rem 4rem;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(20, 184, 166, 0.18), transparent),
+        var(--bg);
+    }
+
+    .hero-content {
+      max-width: 720px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.15);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(20, 184, 166, 0.3);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, #fff 30%, var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero .subtitle {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #0b1220;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(20, 184, 166, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- Sections ---------- */
+    section {
+      padding: 5rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    /* ---------- About ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-photo {
+      position: relative;
+    }
+
+    .about-photo img {
+      width: 100%;
+      border-radius: var(--radius);
+      object-fit: cover;
+      aspect-ratio: 3/4;
+      border: 3px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .about-photo::after {
+      content: "";
+      position: absolute;
+      inset: 12px -12px -12px 12px;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      z-index: -1;
+      opacity: 0.5;
+    }
+
+    .about-text h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .about-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin: 1.5rem 0;
+    }
+
+    .meta-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .meta-item strong {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .cv-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    /* ---------- Skills + Ratings ---------- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(20, 184, 166, 0.4);
+    }
+
+    .skill-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .skill-card h3 .icon {
+      width: 32px;
+      height: 32px;
+      background: rgba(20, 184, 166, 0.15);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .skill-row {
+      margin-bottom: 1.1rem;
+    }
+
+    .skill-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .skill-info span {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .skill-info .level {
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 1.2s ease-out;
+      width: 0;
+    }
+
+    /* Star rating alternative for soft skills */
+    .stars {
+      display: flex;
+      gap: 3px;
+    }
+
+    .star {
+      color: rgba(255, 255, 255, 0.15);
+      font-size: 1rem;
+    }
+
+    .star.filled {
+      color: #fbbf24;
+    }
+
+    /* ---------- Hobbies ---------- */
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .hobby-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .hobby-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(20, 184, 166, 0.4);
+    }
+
+    .hobby-img {
+      height: 160px;
+      overflow: hidden;
+      background: var(--bg-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hobby-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hobby-body {
+      padding: 1.35rem;
+    }
+
+    .hobby-body h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .hobby-body p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ---------- Contact ---------- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.25s, border-color 0.25s, background 0.25s;
+      display: block;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      background: var(--card-hover);
+    }
+
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 0.85rem;
+      background: rgba(20, 184, 166, 0.12);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .contact-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: min(280px, 80vw);
+        height: 100vh;
+        background: var(--bg-soft);
+        flex-direction: column;
+        padding: 5rem 2rem 2rem;
+        gap: 1.5rem;
+        border-left: 1px solid var(--border);
+        transition: right 0.3s ease;
+        z-index: 999;
+      }
+
+      .nav-links.open {
+        right: 0;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .about-photo {
+        max-width: 240px;
+        margin: 0 auto;
+      }
+
+      .about-meta {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 3.5rem 1.25rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding-top: 6rem;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* Overlay when mobile menu open */
+    .nav-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 998;
+    }
+
+    .nav-overlay.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav>
+      <a href="#home" class="logo">
+        <img src="logo.png" alt="BR Logo" />
+        <span>Bishwash Rana</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#hobbies">Hobbies</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Computer Engineering Student</div>
+      <h1>Hi, I'm Bishwash Rana</h1>
+      <p class="subtitle">
+        Hardworking student from Gorkha, Nepal. Passionate about coding, design, and continuous learning.
+      </p>
+      <div class="hero-btns">
+        <a href="#about" class="btn btn-primary">About Me</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="section-header">
+      <span class="section-label">About</span>
+      <h2>Who I Am</h2>
+      <p>A short introduction about me and my background.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-photo">
+        <img src="me.jpeg" alt="Bishwash Rana" />
+      </div>
+
+      <div class="about-text">
+        <h3>Bishwash Rana</h3>
+        <p>
+          I am a hardworking and friendly person who enjoys learning new things.
+          I am currently a computer engineering student from Ashrang-6, Gorkha, Nepal.
+        </p>
+        <p>
+          I studied at Shree Navajagriti Chandi Secondary School. There are four members
+          in my family: my father Himalal Bhatta, my mother Mina Bhatta, my sister, and me.
+        </p>
+
+        <div class="about-meta">
+          <div class="meta-item">
+            <span>Age</span>
+            <strong>17</strong>
+          </div>
+          <div class="meta-item">
+            <span>Date of Birth</span>
+            <strong>2067/07/16 (BS)</strong>
+          </div>
+          <div class="meta-item">
+            <span>Citizenship</span>
+            <strong>Nepali</strong>
+          </div>
+          <div class="meta-item">
+            <span>Languages</span>
+            <strong>Nepali, Hindi, English</strong>
+          </div>
+          <div class="meta-item">
+            <span>Address</span>
+            <strong>Bhimsenthapa R.M.-6, Ashrang, Gorkha</strong>
+          </div>
+          <div class="meta-item">
+            <span>Status</span>
+            <strong>Single</strong>
+          </div>
+        </div>
+
+        <div class="cv-actions">
+          <a href="CV.pdf" target="_blank" class="btn btn-primary">View CV</a>
+          <a href="CV.pdf" download class="btn btn-outline">Download CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills with Rating System -->
+  <section id="skills">
+    <div class="section-header">
+      <span class="section-label">Skills</span>
+      <h2>What I Can Do</h2>
+      <p>Technical skills with self-assessed proficiency ratings.</p>
+    </div>
+
+    <div class="skills-grid">
+      <!-- Programming -->
+      <div class="skill-card">
+        <h3><span class="icon">💻</span> Programming</h3>
+
+        <div class="skill-row">
+          <div class="skill-info">
+            <span>HTML</span>
+            <span class="level">90%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-width="90"></div></div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-info">
+            <span>CSS</span>
+            <span class="level">85%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-width="85"></div></div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-info">
+            <span>JavaScript</span>
+            <span class="level">70%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-width="70"></div></div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-info">
+            <span>C / C++</span>
+            <span class="level">65%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-width="50"></div></div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-info">
+            <span>Java</span>
+            <span class="level">55%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-width="55"></div></div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-info">
+            <span>C#</span>
+            <span class="level">50%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-width="50"></div></div>
+        </div>
+      </div>
+
+      <!-- Web & Tools -->
+      <div class="skill-card">
+        <h3><span class="icon">🛠️</span> Web & Tools</h3>
+
+        <div class="skill-row">
+          <div class="skill-info">
+            <span>Responsive Design</span>
+            <span class="level">80%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-width="80"></div></div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-info">
+            <span>Bootstrap</span>
+            <span class="level">75%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-width="75"></div></div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-info">
+            <span>Git & GitHub</span>
+            <span class="level">70%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-width="70"></div></div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-info">
+            <span>VS Code / Visual Studio</span>
+            <span class="level">85%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-width="85"></div></div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-info">
+            <span>React (Learning)</span>
+            <span class="level">40%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-width="40"></div></div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-info">
+            <span>Node.js (Basic)</span>
+            <span class="level">35%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-width="35"></div></div>
+        </div>
+      </div>
+
+      <!-- Soft Skills (star ratings) -->
+      <div class="skill-card">
+        <h3><span class="icon">⭐</span> Soft Skills & Others</h3>
+
+        <div class="skill-row">
+          <div class="skill-info">
+            <span>English Writing & Speaking</span>
+            <div class="stars" data-rating="4">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-info">
+            <span>Computer Skills</span>
+            <div class="stars" data-rating="4">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-info">
+            <span>Designing Layouts</span>
+            <div class="stars" data-rating="3">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-info">
+            <span>Microsoft Office</span>
+            <div class="stars" data-rating="4">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-info">
+            <span>Photoshop</span>
+            <div class="stars" data-rating="3">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-info">
+            <span>Teamwork & Communication</span>
+            <div class="stars" data-rating="4">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hobbies -->
+  <section id="hobbies">
+    <div class="section-header">
+      <span class="section-label">Hobbies</span>
+      <h2>What I Enjoy</h2>
+      <p>Things I love doing in my free time.</p>
+    </div>
+
+    <div class="hobbies-grid">
+      <div class="hobby-card">
+        <div class="hobby-img">
+          <img src="images/singing1.jpeg" alt="Singing" />
+        </div>
+        <div class="hobby-body">
+          <h3>Singing</h3>
+          <p>I enjoy singing and exploring different styles of music in my free time.</p>
+        </div>
+      </div>
+
+      <div class="hobby-card">
+        <div class="hobby-img">
+          <img src="images/cybersec.jpeg" alt="Dancing" />
+        </div>
+        <div class="hobby-body">
+          <h3>Dancing</h3>
+          <p>Sometimes I dance — it helps me stay active and express myself creatively.</p>
+        </div>
+      </div>
+
+      <div class="hobby-card">
+        <div class="hobby-img">
+          <img src="images/images.jpeg" alt="Learning & Coding" />
+        </div>
+        <div class="hobby-body">
+          <h3>Learning & Coding</h3>
+          <p>I love spending time on the computer, studying operating systems, and improving my programming skills.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="section-header">
+      <span class="section-label">Contact</span>
+      <h2>Get In Touch</h2>
+      <p>Feel free to reach out through any of these channels.</p>
+    </div>
+
+    <div class="contact-grid">
+      <a href="tel:+9779763224099" class="contact-card">
+        <div class="contact-icon">📞</div>
+        <h3>Phone</h3>
+        <p>+977 9826494384</p>
+      </a>
+
+      <a href="mailto:bishwaahmagar456@gmail.com" class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <h3>Email</h3>
+        <p>bishwaahmagar456@gmail.com</p>
+      </a>
+
+      <a href="https://www.facebook.com/magar.bishwash.313097" target="_blank" rel="noopener" class="contact-card">
+        <div class="contact-icon">📘</div>
+        <h3>Facebook</h3>
+        <p>Bishwash Rana</p>
+      </a>
+
+      <a href="https://www.tiktok.com/@bishwashrana" target="_blank" rel="noopener" class="contact-card">
+        <div class="contact-icon">🎵</div>
+        <h3>TikTok</h3>
+        <p>@</p>
+      </a>
+
+      <a href="https://wa.me/9779826494384?text=Hi!%20I%20found%20you%20on%20the%20website" target="_blank" rel="noopener" class="contact-card">
+        <div class="contact-icon">💬</div>
+        <h3>WhatsApp</h3>
+        <p>+977 9826494384</p>
+      </a>
+
+      <a href="https://www.instagram.com/bishwashmgrz/" target="_blank" rel="noopener" class="contact-card">
+        <div class="contact-icon">📷</div>
+        <h3>Instagram</h3>
+        <p>Bishwash Rana</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Bishwash Rana. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const navOverlay = document.getElementById("navOverlay");
+
+    function closeMenu() {
+      navLinks.classList.remove("open");
+      navOverlay.classList.remove("show");
+    }
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+      navOverlay.classList.toggle("show");
+    });
+
+    navOverlay.addEventListener("click", closeMenu);
+    navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+
+    // Animate progress bars when in view
+    const fills = document.querySelectorAll(".progress-fill");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            el.style.width = el.dataset.width + "%";
+            observer.unobserve(el);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+    fills.forEach((f) => observer.observe(f));
+
+    // Fill stars based on data-rating
+    document.querySelectorAll(".stars").forEach((container) => {
+      const rating = parseInt(container.dataset.rating, 10) || 0;
+      container.querySelectorAll(".star").forEach((star, i) => {
+        if (i < rating) star.classList.add("filled");
+      });
+    });
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll("section[id]");
+    window.addEventListener("scroll", () => {
+      const scrollY = window.scrollY + 120;
+      sections.forEach((sec) => {
+        const top = sec.offsetTop;
+        const height = sec.offsetHeight;
+        const id = sec.getAttribute("id");
+        const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+        if (link) {
+          if (scrollY >= top && scrollY < top + height) {
+            link.classList.add("active");
+          } else {
+            link.classList.remove("active");
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
