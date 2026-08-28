@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Loading...</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="loading">
+            <p id="loading-text">Loading...</p>
+            <div class="loading-bar" role="progressbar" aria-label="Download progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span></span>
+            </div>
+        </div>
+        <script>
+            const downloadUrl = "CV.pdf";
+            const loadingText = document.querySelector("#loading-text");
+            const loadingBar = document.querySelector(".loading-bar");
+            const progressFill = document.querySelector(".loading-bar span");
+
+            function startDownload(url) {
+                const request = new XMLHttpRequest();
+
+                request.open("GET", url);
+                request.responseType = "blob";
+
+                request.addEventListener("progress", (event) => {
+                    if (!event.lengthComputable) {
+                        loadingText.textContent = "Downloading...";
+                        return;
+                    }
+
+                    const percent = Math.round((event.loaded / event.total) * 100);
+                    progressFill.style.width = `${percent}%`;
+                    loadingBar.setAttribute("aria-valuenow", percent);
+                    loadingText.textContent = `Downloading... ${percent}%`;
+                });
+
+                request.addEventListener("load", () => {
+                    if (request.status < 200 || request.status >= 300) {
+                        loadingText.textContent = "Download failed";
+                        return;
+                    }
+
+                    const link = document.createElement("a");
+                    link.href = URL.createObjectURL(request.response);
+                    link.download = url.split("/").pop() || "download";
+                    link.click();
+                    URL.revokeObjectURL(link.href);
+                    loadingText.textContent = "Download complete";
+                });
+
+                request.addEventListener("error", () => {
+                    loadingText.textContent = "Download failed";
+                });
+
+                request.send();
+            }
+
+            if (downloadUrl) {
+                startDownload(downloadUrl);
+            }
+        </script>
+    </body>
+</html>
