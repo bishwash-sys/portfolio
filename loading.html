@@ -14,7 +14,8 @@
             </div>
         </div>
         <script>
-            const downloadUrl = "CV.pdf";
+            const requestedFile = new URLSearchParams(window.location.search).get("file");
+            const downloadUrl = requestedFile || "images/CV.docx";
             const loadingText = document.querySelector("#loading-text");
             const loadingBar = document.querySelector(".loading-bar");
             const progressFill = document.querySelector(".loading-bar span");
@@ -49,6 +50,9 @@
                     link.click();
                     URL.revokeObjectURL(link.href);
                     loadingText.textContent = "Download complete";
+                    setTimeout(() => {
+                        window.location.href = "index.html#about";
+                    }, 900);
                 });
 
                 request.addEventListener("error", () => {
