@@ -680,7 +680,7 @@
         <div class="about-meta">
           <div class="meta-item">
             <span>Age</span>
-            <strong>17</strong>
+            <strong id="age">17</strong>
           </div>
           <div class="meta-item">
             <span>Date of Birth</span>
@@ -982,6 +982,18 @@
   </footer>
 
   <script>
+    // Auto-update age from birth date (AD equivalent of 2066/08/13 BS)
+    (function () {
+      const birth = new Date(2009, 10, 28); // year, month (0-based: 10 = November), day
+      const today = new Date();
+      let age = today.getFullYear() - birth.getFullYear();
+      const hadBirthday =
+        today.getMonth() > birth.getMonth() ||
+        (today.getMonth() === birth.getMonth() && today.getDate() >= birth.getDate());
+      if (!hadBirthday) age--;
+      document.getElementById("age").textContent = age;
+    })();
+
     // Mobile menu
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
